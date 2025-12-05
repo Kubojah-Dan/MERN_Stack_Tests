@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Form</title>
+
+    <style>
+        body {
+            background: black;
+            font-family: Arial, sans-serif;
+            color: whitesmoke;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            background: rgb(29, 4, 52);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: lightskyblue;
+        }
+
+        label {
+            font-size: 14px;
+            display: block;
+            margin-bottom: 6px;
+            color: white;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            background: darkslateblue;
+            border: 1px solid violet;
+            border-radius: 6px;
+            color: white;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 6px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: green;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: darkgreen;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Job Application Form</h1>
+
+        <form id="jobForm">
+
+            <div class="error" id="errorMsg">Please fill out all required fields correctly.</div>
+
+            <div class="section">
+                <label for="name">Full Name </label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="section">
+                <label for="email">Email </label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="section">
+                <label>Gender </label>
+                <input type="radio" name="gender" value="male"> Male
+                <input type="radio" name="gender" value="female"> Female
+            </div>
+
+            <div class="section">
+                <label for="age">Age </label>
+                <input type="number" id="age" required>
+            </div>
+
+            <div class="section">
+                <label>Position Applied For </label>
+                <input type="checkbox" name="position" value="developer"> Software Developer <br>
+                <input type="checkbox" name="position" value="data scientist"> Data Scientist <br>
+                <input type="checkbox" name="position" value="ml engineer"> ML Engineer <br>
+                <input type="checkbox" name="position" value="business analyst"> Business Analyst <br>
+                <input type="checkbox" name="position" value="data analyst"> Data Analyst
+            </div>
+
+            <div class="section">
+                <label for="resume">Upload Resume (PDF only)</label>
+                <input type="file" id="resume" accept=".pdf" required>
+            </div>
+
+            <button type="submit" class="btn">Submit Application</button>
+
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("jobForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let age = document.getElementById("age").value;
+            let resume = document.getElementById("resume").files[0];
+            let genderSelected = document.querySelector('input[name="gender"]:checked');
+            let positionSelected = document.querySelector('input[name="position"]:checked');
+
+            const errorMsg = document.getElementById("errorMsg");
+
+            if (name === "" || email === "" || age === "" || !resume || !genderSelected || !positionSelected) {
+                errorMsg.style.display = "block";
+                errorMsg.innerText = "All fields must be filled.";
+                return;
+            }
+
+            if (age < 18) {
+                errorMsg.style.display = "block";
+                errorMsg.innerText = "You must be at least 18 years old.";
+                return;
+            }
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                errorMsg.style.display = "block";
+                errorMsg.innerText = "Please enter a valid email address.";
+                return;
+            }
+
+            if (resume.type !== "application/pdf") {
+                errorMsg.style.display = "block";
+                errorMsg.innerText = "Resume must be a PDF file.";
+                return;
+            }
+
+            errorMsg.style.display = "none";
+            alert("Form submitted successfully!");
+            this.reset();
+        });
+    </script>
+    </body>
+    </html>
